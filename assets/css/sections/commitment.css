@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Commitment + "Have a question?" contact tiles
+   ========================================================================== */
+.commit__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+.commit__text .h2 { margin-bottom: 1.4rem; }
+.commit__text .lead { margin-bottom: 2rem; }
+
+.open {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: .8rem;
+  padding: .55rem 1.1rem .55rem .6rem; border-radius: var(--r-pill);
+  background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  font-weight: 600; color: var(--navy);
+}
+.open__dot { position: relative; width: 12px; height: 12px; margin-left: .4rem; border-radius: 50%; background: var(--green); }
+.open__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: ping 1.6s var(--ease) infinite; }
+.open__label { padding: .3rem .8rem; border-radius: var(--r-pill); background: var(--navy); color: var(--white); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+
+.commit__media { position: relative; }
+.commit__frame { position: relative; overflow: hidden; aspect-ratio: 622 / 520; border-radius: 40px 40px 40px 120px; box-shadow: var(--shadow-lg); transition: transform .4s var(--ease); }
+.commit__frame img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; }
+.commit__flake {
+  position: absolute; left: -38px; top: -38px; width: 96px; height: 96px; padding: 18px;
+  border-radius: 50%; background: var(--red); box-shadow: var(--shadow-md);
+  fill: none; stroke: var(--white); stroke-width: 7; stroke-linecap: round;
+  animation: spin 14s linear infinite;
+}
+
+.ask {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  margin-top: clamp(4rem, 8vw, 6rem); padding: clamp(1.8rem, 3.5vw, 2.8rem);
+  border-radius: var(--r-lg); background: var(--navy);
+}
+.ask::before { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 30px solid rgba(255, 255, 255, .04); }
+.ask__title { position: relative; font-family: var(--font-hand); font-size: clamp(2.2rem, 3.6vw, 3rem); font-weight: 700; color: var(--white); line-height: 1; rotate: -3deg; }
+.ask__title::after { content: ""; display: block; width: 70%; height: 4px; margin-top: .4rem; border-radius: 4px; background: var(--red); }
+.ask__tiles { position: relative; display: flex; gap: 1rem; flex-wrap: wrap; }
+.tile {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; gap: 1rem; min-width: 300px;
+  padding: 1rem 1.3rem 1rem 1rem; border-radius: 22px;
+  background: var(--navy-2); border: 1px solid var(--line-dark); color: var(--white);
+  transition: color .4s, border-color .4s;
+}
+.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--white); transform: translateY(101%); border-radius: inherit; transition: transform .55s var(--ease); }
+.tile:hover { color: var(--navy); border-color: var(--white); }
+.tile:hover::before { transform: none; }
+.tile__icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 16px; background: var(--red); color: var(--white); transition: transform .5s var(--spring); }
+.tile:nth-child(2) .tile__icon { background: var(--blue); }
+.tile:hover .tile__icon { transform: rotate(-10deg) scale(1.08); }
+.tile__text { display: grid; font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; line-height: 1.2; }
+.tile__text small { font-family: var(--font-body); font-weight: 600; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.tile__arrow { margin-left: auto; transform: rotate(-45deg); transition: transform .45s var(--spring); }
+.tile:hover .tile__arrow { transform: none; color: var(--red); }
+
+@media (max-width: 900px) {
+  .commit__grid { grid-template-columns: minmax(0, 1fr); }
+  .commit__media { max-width: 520px; margin: 0 auto; width: 100%; }
+  .commit__flake { left: -12px; top: -24px; width: 76px; height: 76px; padding: 14px; }
+}
+@media (max-width: 560px) { .tile { min-width: 0; width: 100%; } .ask__tiles { width: 100%; } .tile__text { font-size: .95rem; } }

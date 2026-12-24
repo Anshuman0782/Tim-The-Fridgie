@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Why choose — four tiles that flip to navy and tilt toward the cursor
+   ========================================================================== */
+.why { background: var(--cream); }
+.why__head { display: grid; justify-items: center; text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.why__head .h2 { max-width: 24ch; }
+.why__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3rem; perspective: 1000px; }
+.perk {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 2rem 1.6rem 2.2rem; border-radius: 26px;
+  background: var(--white); border: 1px solid var(--line);
+  transition: color .45s, border-color .45s, box-shadow .45s;
+  transform-style: preserve-3d;
+}
+.perk::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); clip-path: circle(0% at 50% 0%); transition: clip-path .7s var(--ease); }
+.perk:hover::before { clip-path: circle(150% at 50% 0%); }
+.perk:hover { color: rgba(255, 255, 255, .8); border-color: var(--navy); box-shadow: var(--shadow-lg); }
+.perk:hover h3 { color: var(--white); }
+.perk:nth-child(even) { margin-top: 2.2rem; }
+.perk__icon { display: grid; place-items: center; width: 68px; height: 68px; margin-bottom: 1.5rem; border-radius: 20px; background: var(--sky); color: var(--blue); transition: background .4s, color .4s, transform .6s var(--spring); }
+.perk__icon svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 200; stroke-dashoffset: 200; transition: stroke-dashoffset 1.6s .3s var(--ease); }
+.perk.is-in .perk__icon svg { stroke-dashoffset: 0; }
+.perk:hover .perk__icon { background: var(--red); color: var(--white); transform: rotate(-10deg) scale(1.08); }
+.perk h3 { margin-bottom: .8rem; font-size: 1.22rem; transition: color .4s; }
+.perk p { font-size: .94rem; }
+.perk__ghost { position: absolute; right: -24px; bottom: -24px; z-index: -1; width: 130px; height: 130px; fill: none; stroke: var(--blue); stroke-width: 1.2; opacity: .07; transition: transform .8s var(--ease), opacity .4s, stroke .4s; }
+.perk:hover .perk__ghost { transform: rotate(-18deg) scale(1.15); stroke: var(--frost); opacity: .15; }
+
+@media (max-width: 1040px) { .why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .perk:nth-child(even) { margin-top: 0; } }
+@media (max-width: 600px) { .why__grid { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Brands — two shelves of logos sliding past each other
+   ========================================================================== */
+.brands { overflow: hidden; }
+.brands__head { display: grid; justify-items: center; text-align: center; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.brands__rows { display: grid; gap: 1.2rem; }
+.marquee--logos { --gap: 1.2rem; padding-block: 8px; }
+.marquee--logos li {
+  display: grid; place-items: center; flex: none;
+  width: 196px; height: 108px; padding: 14px 20px; border-radius: 22px;
+  background: var(--white); border: 1px solid var(--line);
+  transition: transform .5s var(--spring), border-color .35s, box-shadow .35s;
+}
+.marquee--logos img { max-height: 76px; width: auto; filter: grayscale(1); opacity: .62; transition: filter .4s, opacity .4s; }
+.marquee--logos li:hover { transform: translateY(-6px) scale(1.05); border-color: var(--frost); box-shadow: var(--shadow-md); }
+.marquee--logos li:hover img { filter: none; opacity: 1; }
+@media (max-width: 560px) { .marquee--logos li { width: 150px; height: 88px; } .marquee--logos img { max-height: 60px; } }

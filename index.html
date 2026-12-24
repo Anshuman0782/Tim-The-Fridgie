@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tim The Fridgie | Quality and Experience Assured</title>
+  <meta name="description" content="Tim The Fridgie: Local fridge repairs in Eight Mile Plains, Mount Gravatt, &amp; Logan. Expert in commercial &amp; domestic fridge repair. Call 0437-794-624.">
+  <meta name="theme-color" content="#1e3fd8">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,500..900;1,600..800&family=Albert+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+
+  <!-- Base -->
+  <link rel="stylesheet" href="assets/css/base/variables.css">
+  <link rel="stylesheet" href="assets/css/base/reset.css">
+  <link rel="stylesheet" href="assets/css/base/typography.css">
+  <!-- Components -->
+  <link rel="stylesheet" href="assets/css/components/buttons.css">
+  <link rel="stylesheet" href="assets/css/components/reveal.css">
+  <link rel="stylesheet" href="assets/css/components/marquee.css">
+  <!-- Layout -->
+  <link rel="stylesheet" href="assets/css/layout/header.css">
+  <link rel="stylesheet" href="assets/css/layout/footer.css">
+  <!-- Sections -->
+  <link rel="stylesheet" href="assets/css/sections/hero.css">
+  <link rel="stylesheet" href="assets/css/sections/assure.css">
+  <link rel="stylesheet" href="assets/css/sections/about.css">
+  <link rel="stylesheet" href="assets/css/sections/services.css">
+  <link rel="stylesheet" href="assets/css/sections/reviews.css">
+  <link rel="stylesheet" href="assets/css/sections/commitment.css">
+  <link rel="stylesheet" href="assets/css/sections/why.css">
+  <link rel="stylesheet" href="assets/css/sections/contact.css">
+  <link rel="stylesheet" href="assets/css/sections/brands.css">
+  <link rel="stylesheet" href="assets/css/components/thermo.css">
+
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- ================= Icon sprite ================= -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.6l1.9 4.7-2.4 1.5a11.5 11.5 0 0 0 6.2 6.2l1.5-2.4 4.7 1.9V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-flake" viewBox="-50 -50 100 100">
+      <g id="flake-arm"><path d="M0 0V-44M0-16l-9-9M0-16l9-9M0-30l-7-7M0-30l7-7"/></g>
+      <use href="#flake-arm" transform="rotate(60)"/><use href="#flake-arm" transform="rotate(120)"/>
+      <use href="#flake-arm" transform="rotate(180)"/><use href="#flake-arm" transform="rotate(240)"/><use href="#flake-arm" transform="rotate(300)"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 48 48"><path d="M8 34c0-9 3-15 11-20l2 3c-4 3-6 6-6 9h5v10H8zM27 34c0-9 3-15 11-20l2 3c-4 3-6 6-6 9h5v10H27z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.6"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></symbol>
+    <symbol id="i-tech" viewBox="0 0 48 48"><path d="M30.5 7.5a9 9 0 0 0-11.7 11.7L7.5 30.5a3.5 3.5 0 0 0 5 5l11.3-11.3a9 9 0 0 0 11.7-11.7l-5.6 5.6-4.5-1.1-1.1-4.5z"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 48 48"><rect x="11" y="4" width="26" height="40" rx="3"/><path d="M11 19h26M16 9v5M16 24v9"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M15 28c2.5 4.5 5.5 6.5 9 6.5s6.5-2 9-6.5M18 19v2M30 19v2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 44s15-13.5 15-25a15 15 0 0 0-30 0c0 11.5 15 25 15 25z"/><circle cx="24" cy="19" r="5.5"/></symbol>
+    <!-- marker swipe behind highlighted words -->
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ================= Header ================= -->
+  <header class="header" data-header>
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <p class="topbar__hello"><svg class="icon topbar__flake"><use href="#i-flake"/></svg> Welcome to Tim The Fridgie | Quality and Experience Assured</p>
+        <ul class="topbar__info">
+          <li><svg class="icon"><use href="#i-clock"/></svg> Monday - Saturday : 7.00 am - 7.00 pm</li>
+          <li><a href="mailto:timthefridgie@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> timthefridgie@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="container bar__inner">
+        <a class="brand" href="https://timthefridgey.com.au/" aria-label="Tim The Fridgie home">
+          <img src="assets/images/logo.webp" width="260" height="100" alt="Tim The Fridgie – Quality and Experience Assured">
+        </a>
+
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <span class="nav__pill" aria-hidden="true"></span>
+          <ul class="nav__list">
+            <li><a class="nav__link is-current" href="https://timthefridgey.com.au/" aria-current="page">Home</a></li>
+            <li><a class="nav__link" href="https://timthefridgey.com.au/about-us">About Us</a></li>
+            <li class="nav__group">
+              <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="nav-services">Services <svg class="icon"><use href="#i-down"/></svg></button>
+              <ul class="nav__menu" id="nav-services">
+                <li><a href="https://timthefridgey.com.au/air-conditioning-installation"><span>Air Conditioning Installation</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="https://timthefridgey.com.au/microwave-oven-repair"><span>Microwave Oven Repair</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="https://timthefridgey.com.au/cold-rooms-repair"><span>Cold Rooms Repair</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+                <li><a href="https://timthefridgey.com.au/same-day-appliance-repairs"><span>Same Day Appliance Repairs</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+              </ul>
+            </li>
+            <li><a class="nav__link" href="https://timthefridgey.com.au/gallery">Gallery</a></li>
+            <li><a class="nav__link" href="https://timthefridgey.com.au/testimonial">Testimonial</a></li>
+            <li><a class="nav__link" href="https://timthefridgey.com.au/areas-we-serve">Areas We Serve</a></li>
+            <li><a class="nav__link" href="https://timthefridgey.com.au/contact-us">Contact Us</a></li>
+          </ul>
+          <div class="nav__extra">
+            <a href="tel:0437794624"><svg class="icon"><use href="#i-phone"/></svg> 0437-794-624</a>
+            <a href="mailto:timthefridgie@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> timthefridgie@gmail.com</a>
+          </div>
+        </nav>
+
+        <a class="btn-call" href="tel:0437794624" data-magnetic>
+          <span class="btn-call__icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <span class="btn-call__text"><small>Call Now</small>0437-794-624</span>
+        </a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" data-hero aria-roledescription="carousel" aria-label="Featured services">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img class="is-active" src="assets/images/blur/wel3.webp" alt="">
+        <img src="assets/images/blur/ser1.webp" alt="">
+        <img src="assets/images/blur/ser3.webp" alt="">
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <canvas class="snow" data-snow aria-hidden="true"></canvas>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <!-- <p class="chip" data-enter="1"><span class="chip__dot"></span>Quality and Experience Assured</p> -->
+
+          <div class="hero__slides">
+            <div class="hero__slide is-active">
+              <h1 class="hero__title" data-words>Reliable Local <span class="hl">Fridge Repairs</span></h1>
+              <p class="hero__lead">Expert local fridge repairs for all your domestic and commercial needs. Serving all of Brisbane.</p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="https://timthefridgey.com.au/same-day-appliance-repairs" data-magnetic>Know More <span class="btn__orb"><svg class="icon"><use href="#i-arrow"/></svg><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+              </div>
+            </div>
+            <div class="hero__slide">
+              <h2 class="hero__title" data-words>Trusted Air Conditioning <span class="hl">Installation Experts!</span></h2>
+              <p class="hero__lead">Specialising in air conditioner installation service. Over 19 years of experience ensuring your home comfort.</p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="https://timthefridgey.com.au/air-conditioning-installation" data-magnetic>Know More <span class="btn__orb"><svg class="icon"><use href="#i-arrow"/></svg><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+              </div>
+            </div>
+            <div class="hero__slide">
+              <h2 class="hero__title" data-words>Fast and Efficient <span class="hl">Microwave Oven Repair</span></h2>
+              <p class="hero__lead">Dependable local microwave oven repair for homes and businesses. Covering all of Brisbane with top-notch service.</p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="https://timthefridgey.com.au/microwave-oven-repair" data-magnetic>Know More <span class="btn__orb"><svg class="icon"><use href="#i-arrow"/></svg><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+              </div>
+            </div>
+          </div>
+
+          <a class="hero__phone" href="tel:0437794624" data-enter="4">
+            <span class="hero__phone-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <span><small>Call Now</small>0437-794-624</span>
+          </a>
+
+        </div>
+
+        <div class="deck" data-enter="2">
+          <div class="deck__depth" data-depth="0.6">
+            <div class="deck__stage" data-deck>
+              <figure class="deck__card" data-pos="0"><img src="assets/images/wel3.webp" width="882" height="569" alt="Tim The Fridgie repairing a fridge"></figure>
+              <figure class="deck__card" data-pos="1"><img src="assets/images/ser1.webp" width="624" height="494" alt="Air conditioner installation"></figure>
+              <figure class="deck__card" data-pos="2"><img src="assets/images/ser3.webp" width="624" height="494" alt="Microwave oven wiring repair"></figure>
+              <span class="deck__flake" aria-hidden="true"><svg class="icon"><use href="#i-flake"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ASSURANCES: floating bar ================= -->
+    <section class="assure" aria-label="Our assurances">
+      <div class="container">
+        <div class="assure__bar">
+          <div class="marquee" data-marquee style="--speed: 30s">
+            <ul class="marquee__track">
+              <li><span class="assure__icon"><svg class="icon"><use href="#i-shield"/></svg></span>12 Months Parts Warranty</li>
+              <li><span class="assure__icon assure__icon--red"><svg class="icon"><use href="#i-bolt"/></svg></span>Same Day Repair*</li>
+              <li><span class="assure__icon"><svg class="icon"><use href="#i-tag"/></svg></span>Affordable Rates</li>
+              <li><span class="assure__icon assure__icon--red"><svg class="icon"><use href="#i-badge"/></svg></span>Qualified Technician</li>
+            </ul>
+          </div>
+        </div>
+        <p class="assure__note">* Subject to availability</p>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about section" id="about">
+      <div class="container about__grid">
+        <div class="about__media" data-reveal="left">
+          <div class="about__dots" aria-hidden="true"></div>
+          <div class="arch__back" aria-hidden="true"></div>
+          <div class="arch">
+            <img src="assets/images/wel1.webp" width="566" height="625" alt="Air conditioning unit installed by Tim The Fridgie" loading="lazy" data-parallax="0.08">
+          </div>
+          <div class="seal" aria-label="19+ Years Of Experience">
+            <svg class="seal__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="seal-path" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+              <text><textPath href="#seal-path" textLength="474" lengthAdjust="spacing">19+ Years Of Experience • 19+ Years Of Experience •</textPath></text>
+            </svg>
+            <svg class="seal__flake" aria-hidden="true"><use href="#i-flake"/></svg>
+          </div>
+        </div>
+
+        <div class="about__text">
+          <p class="eyebrow" data-reveal><svg class="icon"><use href="#i-flake"/></svg>Tim The Fridgie</p>
+          <h2 class="h2" data-words>Your Trusted Partner in Eight Mile Plains for <span class="hl">Local Fridge Repairs</span></h2>
+          <p class="lead" data-reveal>At Tim The Fridgie, we pride ourselves on being the go-to experts for local fridge repairs and commercial and domestic fridge repair services. With 19 years of experience, we have established a reputation for excellence and reliability in the appliance repair industry. Our commitment to quality service has made us a trusted name in Eight Mile Plains, Mount Gravatt, and Logan.</p>
+          <div data-reveal>
+            <a class="btn btn--dark" href="https://timthefridgey.com.au/contact-us" data-magnetic>Make Appointment <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES: stacking cards ================= -->
+    <section class="services section" data-services>
+      <div class="container">
+        <div class="services__head">
+          <p class="eyebrow eyebrow--light" data-reveal><svg class="icon"><use href="#i-flake"/></svg>Our Services</p>
+          <h2 class="h2 h2--light" data-words>Our Commitment to Quality Service Has Made Us a Trusted Name in Brisbane</h2>
+          <p data-reveal>We are aware of the inconvenience that a broken home appliance can bring. That is why we offer a wide range of repair and installation services to keep your home running smoothly. We provide top-notch commercial and domestic fridge repair services including the following:</p>
+        </div>
+
+        <ol class="stack">
+          <li class="card card--white" style="--i:0">
+            <div class="card__media"><img src="assets/images/ser1.webp" width="624" height="494" alt="Air conditioner being serviced" loading="lazy"></div>
+            <div class="card__body">
+              <svg class="card__flake" aria-hidden="true"><use href="#i-flake"/></svg>
+              <h3>Air Conditioning Installation</h3>
+              <p>Stay cool and comfortable with our professional air conditioning installation services. Our experienced technicians ensure that your air conditioning units are installed correctly and efficiently. We provide you with optimal performance and energy savings.</p>
+              <a class="link-orb" href="https://timthefridgey.com.au/air-conditioning-installation">View Service <span><svg class="icon"><use href="#i-arrow"/></svg></span><span class="sr">: Air Conditioning Installation</span></a>
+            </div>
+          </li>
+          <li class="card card--ice" style="--i:1">
+            <div class="card__media"><img src="assets/images/ser2.webp" width="624" height="494" alt="Washing machine being repaired" loading="lazy"></div>
+            <div class="card__body">
+              <svg class="card__flake" aria-hidden="true"><use href="#i-flake"/></svg>
+              <h3>Washing Machine Repair</h3>
+              <p>A broken washing machine or technical problem can disrupt your daily routine. Our expert technicians are skilled in diagnosing and repairing all types of washing machines. We can ensure 100% that your laundry gets back on track quickly.</p>
+              <a class="link-orb" href="https://timthefridgey.com.au/washing-machine-repair.html">View Service <span><svg class="icon"><use href="#i-arrow"/></svg></span><span class="sr">: Washing Machine Repair</span></a>
+            </div>
+          </li>
+          <li class="card card--navy" style="--i:2">
+            <div class="card__media"><img src="assets/images/ser3.webp" width="624" height="494" alt="Microwave oven wiring repair" loading="lazy"></div>
+            <div class="card__body">
+              <svg class="card__flake" aria-hidden="true"><use href="#i-flake"/></svg>
+              <h3>Microwave Oven Repair</h3>
+              <p>Whether it is a minor issue or a major malfunction, our team can handle all your microwave oven repair needs. We work on all brands and models, restoring your microwave to its full functionality. You just need to call us and our expert technicians will be at your place to restore the functionality of your microwave.</p>
+              <a class="link-orb" href="https://timthefridgey.com.au/microwave-oven-repair">View Service <span><svg class="icon"><use href="#i-arrow"/></svg></span><span class="sr">: Microwave Oven Repair</span></a>
+            </div>
+          </li>
+          <li class="card card--white" style="--i:3">
+            <div class="card__media"><img src="assets/images/ser4.webp" width="624" height="494" alt="Technician testing a unit with a clamp meter" loading="lazy"></div>
+            <div class="card__body">
+              <svg class="card__flake" aria-hidden="true"><use href="#i-flake"/></svg>
+              <h3>Cold Rooms Repair</h3>
+              <p>Cold rooms are essential for businesses that require reliable cold storage. Our specialised repair services ensure that your cold rooms maintain the right temperature. Our aim is to prevent spoilage and ensure the safety of your products.</p>
+              <a class="link-orb" href="https://timthefridgey.com.au/cold-rooms-repair">View Service <span><svg class="icon"><use href="#i-arrow"/></svg></span><span class="sr">: Cold Rooms Repair</span></a>
+            </div>
+          </li>
+          <li class="card card--red" style="--i:4">
+            <div class="card__media"><img src="assets/images/ser5.webp" width="624" height="494" alt="Tim beside the Tim The Fridgie service van" loading="lazy"></div>
+            <div class="card__body">
+              <svg class="card__flake" aria-hidden="true"><use href="#i-flake"/></svg>
+              <h3>Same Day Appliance Repairs</h3>
+              <p>We understand that some repairs cannot wait. That is why we offer same-day appliance repair services to minimise disruption to your daily life. Our prompt and efficient service ensures that your appliances are up and running in no time. Why live with faulty domestic appliances even one day when we are waiting for your call?</p>
+              <a class="link-orb" href="https://timthefridgey.com.au/same-day-appliance-repairs">View Service <span><svg class="icon"><use href="#i-arrow"/></svg></span><span class="sr">: Same Day Appliance Repairs</span></a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS: two drifting rows ================= -->
+    <section class="reviews section">
+      <div class="container reviews__head">
+        <p class="eyebrow" data-reveal><svg class="icon"><use href="#i-flake"/></svg>Latest Testimonials</p>
+        <h2 class="h2" data-words>Customer Reviews</h2>
+        <div class="reviews__stars" data-reveal aria-hidden="true">
+          <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+        </div>
+      </div>
+
+      <div class="reviews__rows">
+        <div class="marquee marquee--cards" data-marquee style="--speed: 90s">
+          <ul class="marquee__track">
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim and the team helped me out when our fridge kicked it. Always polite and friendly they figured out the problem and it was sorted in no time at all. Really great guy and would definitely recommend him to anyone. I've already passed his number onto lots of my friends and family :)</blockquote><p class="review__who"><span class="review__avatar">A</span>Alex Wright</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim was very prompt, reliable, honest and very knowledgeable on the make and model of my fridge. Tim went above and beyond in terms of service and the service fee is very reasonable. I thoroughly recommend Tim The Fridgie for your fridge issues</blockquote><p class="review__who"><span class="review__avatar">A</span>Ann Apple</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim came to fix our fridge on a couple of occasions, and each time we have been very happy with the results. He quickly diagnosed the issues and explained the necessary repairs in detail. Not only is he very knowledgeable about his work, also he is friendly and caring. He went above and beyond to assist us. The work was completed efficiently and professionally. Our fridge runs now like new. Highly recommend Tim for anyone who needs fridge repair.</blockquote><p class="review__who"><span class="review__avatar">R</span>Rae Zhang</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Our fridge wasn’t working and I called Tim The Fridgie, he did a wonderful job in fixing our fridge. He said he could get here the same day, we had called other places and they couldn’t do the job till May! He fixed the fridge in half an hour, replacing the heater. Thanks so much Tim, you are amazing and we didn’t need to get a new fridge as we were told.</blockquote><p class="review__who"><span class="review__avatar">A</span>Anonymous</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>I had Tim come and fix my fridge today and was very happy with it. Tim came right at the time he said he would, and was able to replace the faulty part on the spot in no time. Hopefully the fridge will never break ever again, but if it does, I know who to call.</blockquote><p class="review__who"><span class="review__avatar">J</span>James Martin</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim is a legend. Phoned him on a Saturday when my fridge packed up. He came and evaluated the issue and said the fridge was dead. Talked me through Warranty options and I managed to get a full refund. Thanks again Tim!</blockquote><p class="review__who"><span class="review__avatar">R</span>Richard Kirby</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim was amazing with attending on time, fixing my washing machine and cleaning up before leaving. This was the second time I've used Tim and will continue moving forward. Highly recommend.</blockquote><p class="review__who"><span class="review__avatar">R</span>Ryan Barabas</p></li>
+          </ul>
+        </div>
+        <div class="marquee marquee--cards marquee--reverse" data-marquee style="--speed: 84s">
+          <ul class="marquee__track">
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim was punctual, friendly and professional and fixed our fridge in no time. He was friendly to the cat also - big green flag. Thanks Tim!</blockquote><p class="review__who"><span class="review__avatar">J</span>Jessica McCabe</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Called up Tim when I couldn't figure out what was wrong with my dishwasher. He tried to resolve it for me over the phone for free first and when it didn't work, came out to the house and had it fixed within 10min. Tim was clean, polite and a pleasure to deal with.</blockquote><p class="review__who"><span class="review__avatar">M</span>Morgan Scholes</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim is an extremely reliable and super friendly contractor who gave detailed accounts of works he performed and obviously has pride in his workmanship. Wouldn’t recommend anyone else to better look after your aircon/fridge problem, Tim is the man for the job.</blockquote><p class="review__who"><span class="review__avatar">M</span>Mason Barwick</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim is one of the best contractors we have had the pleasure of dealing with. His service is extremely prompt, if it’s urgent he will literally drop everything to get the job done. Cannot recommend him enough for his excellent knowledge and service.</blockquote><p class="review__who"><span class="review__avatar">T</span>Thiolen Naidoo</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>I couldn’t be more impressed, from start to finish, demonstrated professionalism, expertise, and dedication to excellence. The installation was completed with meticulous attention to detail, and was knowledgeable, efficient, and friendly throughout the process. Not only did he deliver on time, but the quality of the work exceeded my expectations. I am extremely satisfied with the results and would highly recommend.</blockquote><p class="review__who"><span class="review__avatar">J</span>Jack Wu</p></li>
+            <li class="review"><svg class="review__quote" aria-hidden="true"><use href="#i-quote"/></svg><span class="review__stars" aria-label="5 stars">★★★★★</span><blockquote>Tim was fantastic. We called him to fix our fridge and he got here quickly and got the job done quickly. It was very convenient for us. Tim was honest, friendly and reliable. We highly recommend him.</blockquote><p class="review__who"><span class="review__avatar">B</span>Ben Smith</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMMITMENT + contact tiles ================= -->
+    <section class="commit section">
+      <div class="container commit__grid">
+        <div class="commit__text">
+          <p class="eyebrow" data-reveal><svg class="icon"><use href="#i-flake"/></svg>Transparent &amp; Honest</p>
+          <h2 class="h2" data-words>Our Commitment to <span class="hl">Quality Repair Services</span></h2>
+          <p class="lead" data-reveal>At Tim The Fridgie, we believe in providing transparent and honest service. We offer detailed assessments and clear explanations of the repair process, so you know exactly what to expect. Our objective is to establish enduring bonds of trust and dependability with our clients.</p>
+          <div class="open" data-reveal>
+            <span class="open__dot"></span>
+            <span class="open__label">We are open</span>
+            <span class="open__time">Mon - Sat 7:00 am - 7:00 pm</span>
+          </div>
+        </div>
+        <div class="commit__media" data-reveal="right">
+          <div class="commit__frame" data-tilt>
+            <img src="assets/images/wel4.webp" width="622" height="449" alt="Commercial kitchen fridges serviced by Tim The Fridgie" loading="lazy" data-parallax="0.06">
+          </div>
+          <svg class="commit__flake" aria-hidden="true"><use href="#i-flake"/></svg>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="ask" data-reveal="zoom">
+          <p class="ask__title">Have a question?</p>
+          <div class="ask__tiles">
+            <a class="tile" href="tel:0437794624">
+              <span class="tile__icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+              <span class="tile__text"><small>Call Now</small>0437-794-624</span>
+              <svg class="icon tile__arrow"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="tile" href="mailto:timthefridgie@gmail.com">
+              <span class="tile__icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+              <span class="tile__text"><small>Email Id</small>timthefridgie@gmail.com</span>
+              <svg class="icon tile__arrow"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE ================= -->
+    <section class="why section">
+      <div class="container">
+        <div class="why__head">
+          <p class="eyebrow" data-reveal><svg class="icon"><use href="#i-flake"/></svg>Why Choose Us</p>
+          <h2 class="h2" data-words>Why Choose Tim The Fridgie: Your Go-To for <span class="hl">Local Fridge Repairs?</span></h2>
+        </div>
+        <ul class="why__grid">
+          <li class="perk" data-reveal data-tilt>
+            <span class="perk__icon"><svg aria-hidden="true"><use href="#i-tech"/></svg></span>
+            <h3>Experienced Technicians:</h3>
+            <p>Our team of technicians has nearly two decades of experience in the industry. Their expertise and dedication to quality ensure that every repair and installation is performed to the highest standards.</p>
+            <svg class="perk__ghost" aria-hidden="true"><use href="#i-tech"/></svg>
+          </li>
+          <li class="perk" data-reveal data-tilt>
+            <span class="perk__icon"><svg aria-hidden="true"><use href="#i-fridge"/></svg></span>
+            <h3>Specialized in All Brands:</h3>
+            <p>We repair all appliances and brands, with specialised expertise in Miele and Electrolux. No matter the make or model, we have the skills and knowledge to get your appliances back in working order.</p>
+            <svg class="perk__ghost" aria-hidden="true"><use href="#i-fridge"/></svg>
+          </li>
+          <li class="perk" data-reveal data-tilt>
+            <span class="perk__icon"><svg aria-hidden="true"><use href="#i-smile"/></svg></span>
+            <h3>Customer Satisfaction:</h3>
+            <p>At Tim The Fridgie, customer satisfaction is our top priority. We strive to provide friendly, reliable, and efficient service every time. Our steadfast dedication to quality has brought us a devoted clientele and a plethora of favorable testimonials.</p>
+            <svg class="perk__ghost" aria-hidden="true"><use href="#i-smile"/></svg>
+          </li>
+          <li class="perk" data-reveal data-tilt>
+            <span class="perk__icon"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>Local Expertise:</h3>
+            <p>We proudly serve the Brisbane area, including Eight Mile Plains, Mount Gravatt, and Logan. Our local knowledge allows us to provide personalised service tailored to the needs of our community. Our commercial and domestic fridge repair services encompass all your repair needs at the local level.</p>
+            <svg class="perk__ghost" aria-hidden="true"><use href="#i-pin"/></svg>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta__box" data-reveal="zoom">
+          <canvas class="snow" data-snow aria-hidden="true"></canvas>
+          <div class="cta__text">
+            <h2 class="h2 h2--light" data-words>Contact Us <span class="hl hl--light">Today!</span></h2>
+            <p data-reveal>Do not let a broken appliance disrupt your day. Reach out to Tim The Fridgie for local fridge repairs and more. We are here to help with all your commercial and domestic fridge repair needs. Call us now to schedule a service or to learn more about how we can assist you. Our friendly team is ready to provide you with the best appliance repair and installation services in Brisbane.</p>
+            <div class="cta__actions" data-reveal>
+              <a class="btn btn--shine" href="https://timthefridgey.com.au/contact-us.html" data-magnetic>Make Appointment <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--ring" href="tel:0437794624"><span class="btn--ring__icon"><svg class="icon"><use href="#i-phone"/></svg></span>0437-794-624</a>
+            </div>
+          </div>
+          <div class="cta__media">
+            <div class="blob"><img src="assets/images/ser5.webp" width="624" height="494" alt="Tim standing beside the Tim The Fridgie service van" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRANDS: two drifting shelves ================= -->
+    <section class="brands section">
+      <div class="container brands__head">
+        <p class="eyebrow" data-reveal><svg class="icon"><use href="#i-flake"/></svg>Brands</p>
+        <h2 class="h2" data-words>Repairing All Appliances and Brands</h2>
+      </div>
+      <div class="brands__rows">
+        <div class="marquee marquee--logos" data-marquee style="--speed: 46s">
+          <ul class="marquee__track">
+            <li><img src="assets/images/brands/AEG.webp" width="200" height="119" alt="AEG" loading="lazy"></li>
+            <li><img src="assets/images/brands/Amana.webp" width="200" height="119" alt="Amana" loading="lazy"></li>
+            <li><img src="assets/images/brands/Birko.webp" width="200" height="119" alt="Birko" loading="lazy"></li>
+            <li><img src="assets/images/brands/Bosch.webp" width="200" height="119" alt="Bosch" loading="lazy"></li>
+            <li><img src="assets/images/brands/Dyson.webp" width="200" height="119" alt="Dyson" loading="lazy"></li>
+            <li><img src="assets/images/brands/Electrolux.webp" width="200" height="119" alt="Electrolux" loading="lazy"></li>
+            <li><img src="assets/images/brands/Fagor.webp" width="200" height="119" alt="Fagor" loading="lazy"></li>
+            <li><img src="assets/images/brands/Haier.webp" width="200" height="119" alt="Haier" loading="lazy"></li>
+            <li><img src="assets/images/brands/Hobart-Electronic.webp" width="200" height="119" alt="Hobart" loading="lazy"></li>
+            <li><img src="assets/images/brands/ILVE.webp" width="200" height="119" alt="ILVE" loading="lazy"></li>
+          </ul>
+        </div>
+        <div class="marquee marquee--logos marquee--reverse" data-marquee style="--speed: 42s">
+          <ul class="marquee__track">
+            <li><img src="assets/images/brands/IPSO.webp" width="200" height="119" alt="IPSO" loading="lazy"></li>
+            <li><img src="assets/images/brands/Jura.webp" width="200" height="119" alt="Jura" loading="lazy"></li>
+            <li><img src="assets/images/brands/La-Germania.webp" width="200" height="119" alt="La Germania" loading="lazy"></li>
+            <li><img src="assets/images/brands/Maytag.webp" width="200" height="119" alt="Maytag" loading="lazy"></li>
+            <li><img src="assets/images/brands/Menumaster.webp" width="200" height="119" alt="Menumaster" loading="lazy"></li>
+            <li><img src="assets/images/brands/MIELE.webp" width="200" height="119" alt="Miele" loading="lazy"></li>
+            <li><img src="assets/images/brands/Samsung.webp" width="200" height="119" alt="Samsung" loading="lazy"></li>
+            <li><img src="assets/images/brands/Sanremo.webp" width="200" height="119" alt="Sanremo" loading="lazy"></li>
+            <li><img src="assets/images/brands/speed-queen.webp" width="200" height="119" alt="Speed Queen" loading="lazy"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <svg class="footer__wave" viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40C180 10 540 70 720 40C900 10 1260 70 1440 40C1620 10 1980 70 2160 40C2340 10 2700 70 2880 40V80H0z"/>
+    </svg>
+    <div class="container footer__cols">
+      <div class="footer__about">
+        <a class="footer__logo" href="https://timthefridgey.com.au/"><img src="assets/images/logo.webp" width="260" height="100" alt="Tim The Fridgie" loading="lazy"></a>
+        <h2 class="footer__title">About Company</h2>
+        <p>Welcome to Tim The Fridgie – your trusted partner in domestic appliance repair and installation. With a proud history spanning 19 years, we have been dedicated ... <a href="https://timthefridgey.com.au/about-us">Continue</a></p>
+      </div>
+      <nav aria-label="Useful links">
+        <h2 class="footer__title">Useful Links</h2>
+        <ul class="footer__links">
+          <li><a href="https://timthefridgey.com.au/">Home</a></li>
+          <li><a href="https://timthefridgey.com.au/about-us">About Us</a></li>
+          <li><a href="https://timthefridgey.com.au/gallery">Gallery</a></li>
+          <li><a href="https://timthefridgey.com.au/testimonial">Testimonials</a></li>
+          <li><a href="https://timthefridgey.com.au/areas-we-serve">Areas We Serve</a></li>
+          <li><a href="https://timthefridgey.com.au/contact-us">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Our services">
+        <h2 class="footer__title">Our Services</h2>
+        <ul class="footer__links">
+          <li><a href="https://timthefridgey.com.au/air-conditioning-installation">Air Conditioning Installation</a></li>
+          <li><a href="https://timthefridgey.com.au/microwave-oven-repair">Microwave Oven Repair</a></li>
+          <li><a href="https://timthefridgey.com.au/cold-rooms-repair">Cold Rooms Repair</a></li>
+          <li><a href="https://timthefridgey.com.au/same-day-appliance-repairs">Same Day Appliance Repairs</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Contact Us</h2>
+        <ul class="footer__contact">
+          <li><a href="tel:0437794624"><span><svg class="icon"><use href="#i-phone"/></svg></span>0437-794-624</a></li>
+          <li><a href="mailto:timthefridgie@gmail.com"><span><svg class="icon"><use href="#i-mail"/></svg></span>timthefridgie@gmail.com</a></li>
+          <li><p><span><svg class="icon"><use href="#i-clock"/></svg></span>Mon - Sat : 7.00 am - 7.00 pm</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <p>© Copyright Tim The Fridgie <span data-year>2026</span>. Website by: <a href="http://www.getvisibleweb.com/">www.getvisibleweb.com</a></p>
+    </div>
+  </footer>
+
+  <a class="totop" href="#main" aria-label="Back to top" data-totop>
+    <svg class="totop__ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg>
+    <svg class="icon"><use href="#i-up"/></svg>
+  </a>
+  <div class="thermo" aria-hidden="true" data-thermo>
+    <span class="thermo__tube"><span class="thermo__fill"><i></i><i></i></span></span>
+    <span class="thermo__bulb"></span>
+  </div>
+  <a class="dock" href="tel:0437794624"><svg class="icon"><use href="#i-phone"/></svg> Call Now 0437-794-624</a>
+
+  <!-- Scripts: independent modules on one namespace, booted by main.js -->
+  <script src="assets/js/core/utils.js" defer></script>
+  <script src="assets/js/modules/header.js" defer></script>
+  <script src="assets/js/modules/words.js" defer></script>
+  <script src="assets/js/modules/reveal.js" defer></script>
+  <script src="assets/js/modules/hero.js" defer></script>
+  <script src="assets/js/modules/snow.js" defer></script>
+  <script src="assets/js/modules/marquee.js" defer></script>
+  <script src="assets/js/modules/stack.js" defer></script>
+  <script src="assets/js/modules/parallax.js" defer></script>
+  <script src="assets/js/modules/tilt.js" defer></script>
+  <script src="assets/js/modules/magnetic.js" defer></script>
+  <script src="assets/js/modules/totop.js" defer></script>
+  <script src="assets/js/modules/thermo.js" defer></script>
+  <script src="assets/js/modules/frost-trail.js" defer></script>
+  <script src="assets/js/modules/smooth-scroll.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

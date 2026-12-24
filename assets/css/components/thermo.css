@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Thermometer — a slim glass capsule pinned to the right edge. The liquid
+   rises as the page scrolls, shifting from icy blue to red near the end,
+   with a tiny glowing bulb and bubbles drifting up.
+   ========================================================================== */
+.thermo {
+  --p: 0; --h: 130px;
+  position: fixed; right: 16px; top: 50%; z-index: 90;
+  display: grid; justify-items: center;
+  translate: 0 -50%; opacity: 0; transition: opacity .6s .6s;
+  pointer-events: none;
+}
+.is-loaded .thermo { opacity: 1; }
+
+.thermo__tube {
+  position: relative; width: 8px; height: var(--h); border-radius: 8px 8px 0 0;
+  background: rgba(214, 228, 255, .75);
+  /* navy outline for white sections + white halo for dark ones */
+  box-shadow: 0 0 0 1.5px rgba(11, 24, 64, .45), 0 0 0 3.5px rgba(255, 255, 255, .8), 0 6px 18px -4px rgba(11, 24, 64, .45);
+  overflow: hidden;
+}
+.thermo__fill {
+  position: absolute; left: 2px; right: 2px; bottom: 0; border-radius: 4px 4px 0 0;
+  top: 0;
+  background: linear-gradient(to top, var(--frost) 0, var(--blue) 55%, var(--red) 100%);
+  clip-path: inset(calc((1 - var(--p)) * (100% - 6px)) 0 0 0 round 4px 4px 0 0);
+  transition: clip-path .45s var(--ease);
+  overflow: hidden;
+}
+.thermo__fill i { /* bubbles */
+  position: absolute; bottom: -4px; left: 50%; width: 2px; height: 2px; margin-left: -1px; border-radius: 50%;
+  background: rgba(255, 255, 255, .9); animation: bubble 2.8s linear infinite;
+}
+.thermo__fill i:nth-child(2) { animation-duration: 3.8s; animation-delay: -1.6s; }
+@keyframes bubble { to { transform: translateY(calc(var(--h) * -1)); opacity: 0; } }
+
+.thermo__bulb {
+  position: relative; z-index: 1; width: 16px; height: 16px; margin-top: -3px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6efff, var(--frost) 35%, var(--blue) 80%);
+  box-shadow: 0 0 0 1.5px rgba(11, 24, 64, .45), 0 0 0 3.5px rgba(255, 255, 255, .85), 0 4px 12px -2px rgba(30, 63, 216, .8);
+  transition: background .6s, box-shadow .6s;
+}
+.thermo__bulb::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid var(--frost); opacity: 0; animation: ping 2.6s var(--ease) infinite; }
+.thermo.is-moving .thermo__bulb { animation: pulse .4s ease-in-out infinite alternate; }
+@keyframes pulse { to { scale: 1.15; } }
+.thermo.is-full .thermo__bulb { background: radial-gradient(circle at 35% 35%, #ffc2bd, var(--red) 55%, #b51f19); box-shadow: 0 0 0 1.5px rgba(11, 24, 64, .45), 0 0 0 3.5px rgba(255, 255, 255, .85), 0 4px 14px -2px rgba(229, 50, 43, .9); }
+.thermo.is-full .thermo__bulb::after { border-color: var(--red); }
+
+@media (max-width: 760px) { .thermo { --h: 90px; right: 6px; } .thermo__tube { width: 6px; } .thermo__bulb { width: 12px; height: 12px; } }
+@media print { .thermo { display: none; } }

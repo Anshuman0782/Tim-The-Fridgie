@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Buttons — each one has its own personality
+   ========================================================================== */
+.btn {
+  --h: 56px;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+  height: var(--h); padding: 0 1.6rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-head); font-weight: 700; font-size: .98rem; letter-spacing: .01em; white-space: nowrap;
+  transition: transform .45s var(--ease), background .35s, color .35s, box-shadow .35s;
+  will-change: transform;
+}
+.btn .icon { width: 1.15em; height: 1.15em; transition: transform .45s var(--ease); }
+
+/* 1. Primary — blue pill; the arrow orb loops its arrow on hover */
+.btn--primary { padding: 0 .45rem 0 1.7rem; background: var(--blue); color: var(--white); box-shadow: 0 14px 30px -14px rgba(30, 63, 216, .75); }
+.btn__orb {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--white); color: var(--blue);
+  transition: transform .5s var(--spring), background .3s, color .3s;
+}
+.btn__orb .icon { grid-area: 1 / 1; }
+.btn__orb .icon:last-child { transform: translateX(-200%); }
+.btn--primary:hover { background: var(--navy); }
+.btn--primary:hover .btn__orb { transform: scale(1.08); background: var(--frost); color: var(--navy); }
+.btn--primary:hover .btn__orb .icon:first-child { transform: translateX(200%); }
+.btn--primary:hover .btn__orb .icon:last-child { transform: none; }
+
+/* 2. Dark — navy; blue floods in from the right and a light sweep crosses */
+.btn--dark { background: var(--navy); color: var(--white); }
+.btn--dark::before, .btn--shine::before {
+  content: ""; position: absolute; inset: 0 auto 0 -60%; z-index: -1; width: 45%;
+  background: rgba(255, 255, 255, .22); transform: skewX(-20deg);
+  transition: left .75s var(--ease);
+}
+.btn--dark::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--blue);
+  clip-path: circle(0% at 100% 50%); transition: clip-path .6s var(--ease);
+}
+.btn--dark:hover::after { clip-path: circle(150% at 100% 50%); }
+.btn--dark:hover::before, .btn--shine:hover::before { left: 120%; }
+.btn--dark:hover .icon, .btn--shine:hover .icon { transform: translateX(5px); }
+
+/* 3. Shine — white on colour, catches the light every few seconds */
+.btn--shine { background: var(--white); color: var(--navy); }
+.btn--shine::before { background: rgba(143, 208, 255, .5); animation: shine 4s 2s var(--ease) infinite; }
+.btn--shine:hover { background: var(--frost); }
+@keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+
+/* 4. Ring — outline with a phone that keeps ringing */
+.btn--ring { padding-left: .45rem; color: var(--white); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45); }
+.btn--ring__icon {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--red); color: var(--white);
+}
+.btn--ring__icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--red); animation: ping 2s var(--ease) infinite; }
+.btn--ring .icon { animation: ring 2.4s ease-in-out infinite; }
+.btn--ring:hover { box-shadow: inset 0 0 0 2px var(--white); background: rgba(255, 255, 255, .08); }
+
+/* 5. Call — the header's red phone pill */
+.btn-call {
+  display: inline-flex; align-items: center; gap: .75rem; flex: none;
+  padding: .4rem 1.25rem .4rem .4rem; border-radius: var(--r-pill);
+  background: var(--red); color: var(--white);
+  box-shadow: 0 12px 26px -12px rgba(229, 50, 43, .8);
+  transition: background .3s, transform .45s var(--ease);
+}
+.btn-call__icon { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--white); color: var(--red); }
+.btn-call__icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--white); animation: ping 2.2s var(--ease) infinite; }
+.btn-call__icon .icon { animation: ring 2.4s ease-in-out infinite; }
+.btn-call__text { display: grid; font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; line-height: 1.1; }
+.btn-call__text small { font-family: var(--font-body); font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.btn-call:hover { background: var(--red-2); }
+
+/* 6. Link orb — text link whose arrow orb turns */
+.link-orb { display: inline-flex; align-items: center; gap: .8rem; font-family: var(--font-head); font-weight: 700; }
+.link-orb > span:not(.sr) {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  border: 2px solid currentColor; transform: rotate(-45deg);
+  transition: transform .5s var(--spring), background .3s, color .3s, border-color .3s;
+}
+.link-orb:hover > span:not(.sr) { transform: rotate(0); background: var(--red); border-color: var(--red); color: var(--white); }
+
+/* mobile call dock */
+.dock {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90;
+  display: none; align-items: center; justify-content: center; gap: .6rem;
+  height: 54px; border-radius: var(--r-pill);
+  background: var(--red); color: var(--white); box-shadow: var(--shadow-md);
+  font-family: var(--font-head); font-weight: 700; white-space: nowrap;
+  transform: translateY(150%); transition: transform .5s var(--ease);
+}
+.dock .icon { animation: ring 2.4s ease-in-out infinite; }
+.dock.is-shown { transform: none; }
+@media (max-width: 760px) { .dock { display: flex; } }
+
+/* back to top with scroll progress */
+.totop {
+  position: fixed; right: 22px; bottom: 22px; z-index: 80;
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--white); color: var(--navy); box-shadow: var(--shadow-md);
+  opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none;
+  transition: opacity .4s, transform .5s var(--spring), background .3s, color .3s;
+}
+.totop.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { background: var(--blue); color: var(--white); }
+.totop:hover .icon { animation: bob .8s var(--ease) infinite alternate; }
+.totop__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.totop__ring circle { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: calc(151 - 151 * var(--p, 0)); stroke-linecap: round; }
+@media (max-width: 760px) { .totop { display: none; } }
+
+@keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(1.55); opacity: 0; } }
+@keyframes ring { 0%, 50%, 100% { transform: rotate(0); } 5%, 15%, 25% { transform: rotate(-14deg); } 10%, 20%, 30% { transform: rotate(14deg); } }
+@keyframes bob { to { transform: translateY(-4px); } }

@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Scroll + entrance motion (only when JS is running)
+   ========================================================================== */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity .9s var(--ease), transform 1.1s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal="left"]  { transform: translateX(-60px); }
+.js [data-reveal="right"] { transform: translateX(60px); }
+.js [data-reveal="zoom"]  { transform: scale(.92); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* arch photo opens upward */
+/* (triggered by its visible parent: a fully clipped element never counts as "in view") */
+.js .about__media .arch { clip-path: inset(100% 0 0 0 round 999px 999px 24px 24px); transition: clip-path 1.4s .25s var(--ease), box-shadow .5s; }
+.js .about__media.is-in .arch { clip-path: inset(0 0 0 0 round 999px 999px 24px 24px); }
+
+/* headings: words rise out of a mask */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w__i { display: inline-block; }
+.js [data-words] .w__i { transform: translateY(110%) rotate(4deg); transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 55ms + var(--d, 0s)); }
+.js [data-words].is-in .w__i, .js .is-active [data-words] .w__i { transform: none; }
+
+/* hero entrance on load (no loading screen — content animates straight in) */
+.js [data-enter] { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--e, 0) * .12s + .1s); }
+.js [data-enter="1"] { --e: 1; } .js [data-enter="2"] { --e: 2; } .js [data-enter="4"] { --e: 4; } .js [data-enter="5"] { --e: 5; }
+.is-loaded [data-enter] { opacity: 1; transform: none; }

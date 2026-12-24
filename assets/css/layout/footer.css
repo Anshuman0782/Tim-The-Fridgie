@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Footer — navy with a rolling wave edge
+   ========================================================================== */
+.footer { position: relative; overflow-x: clip; margin-top: 60px; padding-top: 70px; background: var(--navy); color: rgba(255, 255, 255, .72); font-size: .95rem; }
+.footer__wave { position: absolute; left: 0; bottom: calc(100% - 2px); width: 200%; min-width: 2400px; height: 60px; display: block; fill: var(--navy); animation: wave 14s linear infinite; }
+@keyframes wave { to { transform: translateX(-50%); } }
+
+.footer__cols { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 3rem; padding-bottom: 3.5rem; }
+.footer__logo { display: inline-block; margin-bottom: 1.4rem; padding: 8px 12px; border-radius: var(--r-md); background: var(--white); transition: transform .5s var(--spring); }
+.footer__logo:hover { transform: rotate(-3deg); }
+.footer__logo img { height: 58px; width: auto; }
+.footer__title { margin-bottom: 1.2rem; color: var(--white); font-size: 1.1rem; letter-spacing: 0; }
+.footer__about a:not(.footer__logo) { color: var(--frost); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.footer__links { display: grid; gap: .55rem; }
+.footer__links a { position: relative; display: inline-flex; align-items: center; gap: .5rem; transition: color .3s, transform .35s var(--ease); }
+.footer__links a::before { content: ""; width: 0; height: 2px; border-radius: 2px; background: var(--red); transition: width .35s var(--ease); }
+.footer__links a:hover { color: var(--white); }
+.footer__links a:hover::before { width: 14px; }
+
+.footer__contact { display: grid; gap: .8rem; }
+.footer__contact a, .footer__contact p { display: flex; align-items: center; gap: .75rem; transition: color .3s; }
+.footer__contact span { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--frost); transition: background .3s, color .3s, transform .5s var(--spring); }
+.footer__contact a:hover { color: var(--white); }
+.footer__contact a:hover span { background: var(--red); color: var(--white); transform: rotate(-12deg) scale(1.08); }
+
+.footer__legal { padding-block: 1.5rem; border-top: 1px solid var(--line-dark); font-size: .85rem; text-align: center; }
+.footer__legal a { color: var(--white); }
+
+@media (max-width: 960px) { .footer__cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .footer__cols { grid-template-columns: 1fr; gap: 2.2rem; } .footer { padding-bottom: 70px; } }

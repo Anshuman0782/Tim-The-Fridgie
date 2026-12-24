@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Typography — confident but never shouting
+   ========================================================================== */
+h1, h2, h3 { font-family: var(--font-head); color: var(--navy); line-height: 1.12; letter-spacing: -.02em; font-weight: 800; }
+
+.h2 { font-size: clamp(1.85rem, 3.1vw, 2.8rem); max-width: 22ch; text-wrap: balance; }
+.h2--light { color: var(--white); }
+.lead { font-size: clamp(1rem, 1.15vw, 1.1rem); color: var(--muted); }
+
+/* small label above headings */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem;
+  margin-bottom: 1.1rem; padding: .4rem .9rem .4rem .55rem;
+  border-radius: var(--r-pill); background: var(--sky); color: var(--blue);
+  font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+.eyebrow .icon { width: 1.25em; height: 1.25em; stroke-width: 7; animation: spin 10s linear infinite; }
+.eyebrow--light { background: rgba(255, 255, 255, .1); color: var(--frost); }
+
+/* highlighted words: colour only */
+.hl { color: var(--blue); white-space: nowrap; }
+.h2--light .hl, .hl--light { color: var(--frost); }
+
+@media (max-width: 560px) { .hl { white-space: normal; } }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-12px); } }

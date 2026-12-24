@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Contact — blue panel with falling snow and a morphing photo blob
+   ========================================================================== */
+.cta { padding-bottom: var(--section); background: var(--cream); }
+.cta__box {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4rem); align-items: center;
+  padding: clamp(2.2rem, 5vw, 4.5rem); border-radius: 44px;
+  background: var(--blue); color: rgba(255, 255, 255, .85);
+}
+.cta__box::after { content: ""; position: absolute; z-index: -2; left: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: var(--blue-2); }
+.cta__box .snow { z-index: -1; }
+.cta__text .h2 { margin-bottom: 1.2rem; }
+.cta__text > p { max-width: 56ch; margin-bottom: 2rem; }
+.cta__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+.cta__media { display: grid; place-items: center; }
+.blob {
+  width: min(100%, 420px); aspect-ratio: 1; overflow: hidden;
+  border: 10px solid rgba(255, 255, 255, .16);
+  border-radius: 58% 42% 50% 50% / 46% 54% 46% 54%;
+  animation: morph 12s ease-in-out infinite;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .5);
+}
+.blob img { width: 100%; height: 100%; object-fit: cover; object-position: 30% center; transition: transform 1s var(--ease); }
+.blob:hover img { transform: scale(1.06); }
+@keyframes morph {
+  33% { border-radius: 42% 58% 62% 38% / 54% 42% 58% 46%; }
+  66% { border-radius: 52% 48% 38% 62% / 40% 60% 40% 60%; }
+}
+@media (max-width: 900px) {
+  .cta__box { grid-template-columns: minmax(0, 1fr); border-radius: 32px; }
+  .cta__media { order: -1; }
+  .blob { width: min(80%, 320px); }
+}
+@media (max-width: 480px) { .cta__actions .btn { width: 100%; } }

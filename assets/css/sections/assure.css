@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Assurances — a floating white bar that overlaps the hero's bottom edge.
+   Items glide past; each icon sits in a tinted badge that spins on hover.
+   ========================================================================== */
+.assure { position: relative; z-index: 3; margin-top: -52px; }
+.assure__bar {
+  position: relative; padding: 1.05rem 0; border-radius: 22px;
+  background: var(--white); box-shadow: 0 24px 60px -24px rgba(11, 24, 64, .45);
+  overflow: hidden;
+}
+.assure__bar::before { /* blue-to-red accent line along the top */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--frost), var(--red), var(--blue));
+  background-size: 200% 100%; animation: accent 6s linear infinite;
+}
+@keyframes accent { to { background-position: -200% 0; } }
+.assure .marquee { --gap: 3rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.assure li {
+  display: inline-flex; align-items: center; gap: .85rem; white-space: nowrap;
+  font-family: var(--font-head); font-weight: 700; font-size: clamp(1rem, 1.3vw, 1.15rem); color: var(--navy);
+}
+.assure li::after { content: ""; width: 6px; height: 6px; margin-left: 2.1rem; border-radius: 50%; background: var(--frost); }
+.assure__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--sky); color: var(--blue); transition: rotate .6s var(--spring), background .3s, color .3s; }
+.assure__icon--red { background: #ffe8e6; color: var(--red); }
+.assure li:hover .assure__icon { rotate: -12deg; background: var(--blue); color: var(--white); }
+.assure li:hover .assure__icon--red { background: var(--red); }
+.assure__note { margin-top: .7rem; text-align: right; font-size: .78rem; font-weight: 600; color: var(--muted); }
