@@ -68,13 +68,7 @@
 .hero__slide.is-leaving .hero__lead, .hero__slide.is-leaving .hero__actions { opacity: 0; transition-duration: .3s; }
 
 /* phone with a handwritten nudge */
-.hero__phone { display: inline-flex; align-items: center; gap: .9rem; margin-top: 2.4rem; }
-.hero__phone-icon { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--red); color: var(--white); transition: background .3s, transform .5s var(--spring); }
-.hero__phone-icon::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--red); opacity: .45; animation: ping 2.4s var(--ease) infinite; }
-.hero__phone-icon .icon { animation: ring 2.4s ease-in-out infinite; }
-.hero__phone > span:last-child { display: grid; font-family: var(--font-head); font-weight: 800; font-size: 1.45rem; color: var(--white); line-height: 1.05; }
-.hero__phone small { font-family: var(--font-hand); font-size: 1.25rem; font-weight: 700; color: var(--frost); transform: rotate(-4deg); transform-origin: left; display: inline-block; width: max-content; }
-.hero__phone:hover .hero__phone-icon { background: var(--blue); transform: rotate(-12deg) scale(1.06); }
+.hero .hero__phone { margin-top: 2.4rem; }
 
 /* ---- deck of photo cards ---- */
 .deck { position: relative; width: min(100%, 580px); margin-left: auto; }

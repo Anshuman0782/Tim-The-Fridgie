@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Contact page — info panel + floating-label form in one lifted card
+   ========================================================================== */
+.connect { position: relative; z-index: 2; padding-block: clamp(2.5rem, 5vw, 4rem) var(--section); }
+.connect__card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); overflow: hidden; border-radius: var(--r-lg); background: var(--white); box-shadow: 0 50px 100px -40px rgba(11, 24, 64, .45); }
+
+/* info panel (class .reach is on snow.js's light-snow list) */
+.reach { position: relative; overflow: hidden; isolation: isolate; padding: clamp(2rem, 4vw, 3.2rem); background: var(--navy); color: rgba(255, 255, 255, .75); }
+.reach::before { content: ""; position: absolute; right: -30%; bottom: -30%; z-index: -1; width: 90%; aspect-ratio: 1; background: radial-gradient(circle, rgba(53, 87, 255, .55), transparent 65%); animation: reach-drift 9s ease-in-out infinite alternate; }
+@keyframes reach-drift { to { transform: translate(-18%, -12%) scale(1.15); } }
+.reach__title { color: var(--white); font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 2rem; }
+.reach__list { display: grid; gap: 1rem; }
+.reach__item { display: flex; align-items: center; gap: 1rem; padding: .9rem; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, .1); color: inherit; transition: background .35s, border-color .35s, transform .5s var(--ease); }
+.reach__item span:first-child { position: relative; display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 16px; background: rgba(143, 208, 255, .12); color: var(--frost); transition: background .35s, color .35s, transform .6s var(--spring); }
+.reach__item small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--frost); }
+.reach__item strong { display: block; font-family: var(--font-head); font-size: 1.12rem; color: var(--white); word-break: break-word; }
+a.reach__item:hover { background: rgba(255, 255, 255, .06); border-color: rgba(143, 208, 255, .4); transform: translateX(6px); }
+a.reach__item:hover span:first-child { background: var(--red); color: var(--white); transform: rotate(-10deg); }
+.reach__item--phone span:first-child::after { content: ""; position: absolute; inset: -4px; border-radius: 19px; border: 2px solid var(--red); opacity: 0; animation: ping 2.4s var(--ease) infinite; }
+
+/* form */
+.form { padding: clamp(2rem, 4vw, 3.2rem); }
+.form__title { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 1.8rem; }
+.form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.field { position: relative; transition: transform .4s var(--ease); }
+.field:focus-within { transform: translateY(-2px); }
+.field--full { grid-column: 1 / -1; }
+.field input, .field textarea {
+  width: 100%; padding: 1.55rem 1.1rem .6rem; border-radius: var(--r-sm); border: 1.5px solid var(--line); background: var(--cream);
+  font: inherit; color: var(--navy); outline: none; transition: border-color .3s, background .3s, box-shadow .3s;
+}
+.field textarea { min-height: 160px; resize: vertical; }
+.field label { position: absolute; left: 1.1rem; top: 1.08rem; color: var(--muted); pointer-events: none; transform-origin: left top; transition: transform .35s var(--ease), color .3s; }
+.field input:focus, .field textarea:focus { border-color: var(--blue); background: var(--white); box-shadow: 0 14px 30px -18px rgba(30, 63, 216, .55), 0 0 0 4px rgba(30, 63, 216, .1); }
+.field input:focus + label, .field textarea:focus + label, .field.has-value label { transform: translateY(-.62rem) scale(.76); color: var(--blue); font-weight: 700; }
+.field__error { display: block; min-height: 0; font-size: .85rem; color: var(--red); }
+.field.is-invalid input, .field.is-invalid textarea { border-color: var(--red); background: #fff6f5; }
+.field.is-invalid label { color: var(--red); }
+.field.is-valid input, .field.is-valid textarea { border-color: rgba(30, 63, 216, .45); }
+.field.is-invalid { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+.form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.5rem; }
+.btn-send { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: .8rem; height: 56px; padding: 0 .5rem 0 1.8rem; border-radius: var(--r-pill); background: var(--red); color: var(--white); font-weight: 700; font-size: 1rem; box-shadow: 0 16px 32px -14px rgba(229, 50, 43, .8); transition: box-shadow .4s; }
+.btn-send::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); clip-path: circle(0 at 100% 50%); transition: clip-path .6s var(--ease); }
+.btn-send span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--white); color: var(--red); transition: transform .6s var(--spring); }
+.btn-send:hover::before { clip-path: circle(150% at 100% 50%); }
+.btn-send:hover span { transform: translate(3px, -3px) rotate(-12deg); }
+.form.is-sent .btn-send span { animation: fly .9s var(--ease); }
+@keyframes fly { 45% { transform: translate(40px, -40px) rotate(-20deg); opacity: 0; } 55% { transform: translate(-40px, 40px); opacity: 0; } }
+.form__status { margin: 0; font-weight: 600; }
+.form__status.is-ok { color: var(--blue); }
+.form__status.is-error { color: var(--red); }
+
+@media (max-width: 900px) { .connect__card { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .form__grid { grid-template-columns: minmax(0, 1fr); } }

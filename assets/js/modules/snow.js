@@ -11,7 +11,7 @@
     const ctx = canvas.getContext("2d");
     const host = canvas.parentElement;
     const isHero = host.matches("[data-hero]");
-    const light = !!canvas.closest(".cta, .hero");
+    const light = !!canvas.closest(".cta, .hero, .page-hero, .closing, .side-contact, .reach, .chill__pin");
     const color = light ? "255,255,255" : "53,87,255";
     let w = 0, h = 0, dpr = 1, flakes = [], running = false, raf = 0;
 

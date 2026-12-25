@@ -1,0 +1,77 @@
+<!--
+title: Contact Us | Tim The Fridgie
+description: Contact Tim The Fridgie: Mon - Sat 7:00 am - 7:00 pm, phone 0437-794-624, email timthefridgie@gmail.com.
+nav: contact
+css: components/page-hero, pages/contact
+js: header, words, reveal, snow, magnetic, roll, contact-form, totop, thermo, frost-trail, smooth-scroll
+-->
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero page-hero--compact" data-page-hero>
+      <div class="page-hero__backdrop" aria-hidden="true"><img src="assets/images/blur/gal5.webp" alt=""></div>
+      <div class="page-hero__shade" aria-hidden="true"></div>
+      <canvas class="snow" data-snow aria-hidden="true"></canvas>
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy">
+          <nav class="crumbs" aria-label="Breadcrumb" data-enter="1">
+            <ol><li><a href="index.html">Home</a></li><li aria-current="page">Contact Us</li></ol>
+          </nav>
+          <h1 class="page-hero__title" data-words>Contact <span class="hl">Us</span></h1>
+          <div class="page-hero__actions" data-enter="4">
+            <a class="hero__phone" href="tel:0437794624"><span class="hero__phone-icon"><svg class="icon"><use href="#i-phone"/></svg></span><span class="hero__phone-text"><small>Call Now</small><b data-roll>0437-794-624</b></span></a>
+          </div>
+        </div>
+        <div class="arch" aria-hidden="true">
+          <span class="arch__hatch"></span>
+          <span class="arch__line"></span>
+          <figure class="arch__main"><img src="assets/images/ser5.webp" alt=""></figure>
+          <figure class="arch__mini"><img src="assets/images/pages/about2.webp" alt=""></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INFO + FORM ================= -->
+    <section class="connect">
+      <div class="container">
+        <div class="connect__card" data-reveal="zoom">
+          <div class="reach">
+            <canvas class="snow" data-snow aria-hidden="true"></canvas>
+            <h2 class="reach__title">Contact Us</h2>
+            <ul class="reach__list">
+              <li><div class="reach__item"><span><svg class="icon"><use href="#i-clock"/></svg></span><span><small>Hours</small><strong>Mon - Sat : 7:00 am - 7:00 pm</strong></span></div></li>
+              <li><a class="reach__item reach__item--phone" href="tel:0437794624"><span><svg class="icon"><use href="#i-phone"/></svg></span><span><small>Phone</small><strong>0437-794-624</strong></span></a></li>
+              <li><a class="reach__item" href="mailto:timthefridgie@gmail.com"><span><svg class="icon"><use href="#i-mail"/></svg></span><span><small>Email</small><strong>timthefridgie@gmail.com</strong></span></a></li>
+            </ul>
+          </div>
+
+          <form class="form" data-contact-form novalidate>
+            <h2 class="form__title">Get In <span class="hl">Touch</span></h2>
+            <div class="form__grid">
+              <div class="field">
+                <input id="f-name" name="fname" type="text" autocomplete="name" required data-label="name">
+                <label for="f-name">Name</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" required data-label="phone number">
+                <label for="f-phone">Phone</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+              <div class="field field--full">
+                <input id="f-email" name="emailaddress" type="email" autocomplete="email" required data-label="email">
+                <label for="f-email">Email</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+              <div class="field field--full">
+                <textarea id="f-msg" name="message" required data-label="message"></textarea>
+                <label for="f-msg">Your Message</label>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form__foot">
+              <button class="btn-send" type="submit">Submit <span><svg class="icon"><use href="#i-send"/></svg></span></button>
+              <p class="form__status" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>

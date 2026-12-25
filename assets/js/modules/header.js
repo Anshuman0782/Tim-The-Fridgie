@@ -14,7 +14,7 @@
     const toggle = TTF.$(".nav__toggle");
     const pill = TTF.$(".nav__pill");
     const dock = TTF.$(".dock");
-    const hero = TTF.$("[data-hero]");
+    const hero = TTF.$("[data-hero], [data-page-hero]");
     if (!header) return;
 
     TTF.$$(".nav__list > li", nav).forEach((li, i) => li.style.setProperty("--i", i));

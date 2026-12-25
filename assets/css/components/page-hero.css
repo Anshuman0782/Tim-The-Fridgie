@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Page hero — the inner-page version of the homepage hero: the same navy
+   glow, falling snow and icy headline, with a breadcrumb trail and one
+   framed photo. It ends in a soft curve into the page below.
+   Variants: --compact (title + a stack of three photos) and a second small
+   photo (.page-hero__badge-photo) for the About page.
+   ========================================================================== */
+.page-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: calc(124px + clamp(2.2rem, 6vh, 4rem)) 0 clamp(6rem, 12vh, 8rem);
+  background: var(--navy); color: var(--white);
+}
+.page-hero__backdrop { position: absolute; inset: -40px; z-index: -3; }
+.page-hero__backdrop img { width: 100%; height: 100%; max-width: none; object-fit: cover; filter: saturate(1.3); opacity: .8; }
+.page-hero__shade {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(11, 24, 64, .96) 0%, rgba(11, 24, 64, .84) 50%, rgba(11, 24, 64, .6) 100%),
+    radial-gradient(55% 80% at 0% 100%, rgba(30, 63, 216, .5), transparent 70%),
+    radial-gradient(40% 55% at 25% 0%, rgba(30, 63, 216, .3), transparent 70%);
+}
+/* soft curve into the page */
+.page-hero::after {
+  content: ""; position: absolute; left: -5%; right: -5%; bottom: -1px; z-index: 1; height: clamp(40px, 6vw, 80px);
+  background: var(--bg-next, var(--white)); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.page-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+
+/* breadcrumb */
+.crumbs ol { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; padding: .45rem 1rem; border-radius: var(--r-pill); background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); font-size: .84rem; font-weight: 600; color: rgba(255, 255, 255, .7); }
+.crumbs li { display: inline-flex; align-items: center; gap: .55rem; }
+.crumbs li + li::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--red); transform: rotate(45deg); }
+.crumbs a { color: var(--white); transition: color .3s; }
+.crumbs a:hover { color: var(--frost); }
+.crumbs [aria-current] { color: var(--frost); }
+
+.page-hero__title { margin-top: 1.4rem; font-size: clamp(2rem, 3.5vw, 3.15rem); line-height: 1.1; max-width: 20ch; color: var(--white); text-shadow: 0 2px 24px rgba(11, 24, 64, .45); text-wrap: balance; }
+.page-hero__title .hl { color: var(--frost); white-space: normal; }
+.page-hero__title .hl .w__i {
+  background: linear-gradient(100deg, #8fd0ff 0%, #ffffff 22%, #8fd0ff 40%, #5b8cff 60%, #8fd0ff 80%, #ffffff 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+  animation: icy 5s linear infinite; animation-delay: calc(var(--i, 0) * -.35s);
+}
+@keyframes icy { to { background-position: -250% 0; } }
+.page-hero__lead { max-width: 56ch; margin-top: 1.3rem; font-size: clamp(1rem, 1.15vw, 1.08rem); color: rgba(255, 255, 255, .8); }
+.page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 2rem; }
+/* phone with a handwritten nudge (same as the homepage hero) */
+
+/* framed photo: viewfinder corners + a hatched block offset behind it;
+   the photo wipes open on load and leans toward the mouse */
+.page-hero__media { position: relative; justify-self: end; width: min(100%, 520px); padding: 18px 26px 26px 18px; }
+.page-hero__frame { position: relative; border-radius: 26px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); }
+.page-hero__frame::before {
+  content: ""; position: absolute; inset: 22px -22px -22px 22px; z-index: -1; border-radius: 26px;
+  background: repeating-linear-gradient(135deg, rgba(143, 208, 255, .28) 0 2px, transparent 2px 11px);
+  border: 1px solid rgba(143, 208, 255, .25);
+}
+.page-hero__frame img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 26px; }
+.js .page-hero__frame img { clip-path: inset(0 100% 0 0 round 26px); scale: 1.15; transition: clip-path 1.3s .35s var(--ease-in-out), scale 2.2s .35s var(--ease); }
+.is-loaded .page-hero__frame img { clip-path: inset(0 0 0 0 round 26px); scale: 1; }
+/* viewfinder corner brackets */
+.page-hero__media::before, .page-hero__media::after {
+  content: ""; position: absolute; z-index: 2; width: 74px; height: 74px; border: 3px solid var(--frost); pointer-events: none;
+  transition: transform 1s 1.1s var(--spring), opacity .6s 1.1s;
+}
+.page-hero__media::before { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 34px; }
+.page-hero__media::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; border-bottom-right-radius: 34px; border-color: var(--red); }
+.js .page-hero__media::before { transform: translate(24px, 24px); opacity: 0; }
+.js .page-hero__media::after { transform: translate(-24px, -24px); opacity: 0; }
+.is-loaded .page-hero__media::before, .is-loaded .page-hero__media::after { transform: none; opacity: 1; }
+.page-hero__flake {
+  position: absolute; left: -10px; bottom: 0; z-index: 3; display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%;
+  background: var(--red); color: var(--white); box-shadow: 0 18px 36px -14px rgba(229, 50, 43, .9);
+}
+.page-hero__flake::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, .5); animation: spin 16s linear infinite; }
+.page-hero__flake .icon { width: 32px; height: 32px; stroke-width: 7; animation: spin 10s linear infinite reverse; }
+.page-hero__ring { display: none; }
+
+/* About: arch photo with a small round photo tucked over its corner */
+.page-hero__media--pair .page-hero__frame { border-radius: 260px 260px 30px 30px; width: min(100%, 400px); margin-left: auto; }
+.page-hero__media--pair .page-hero__frame img { aspect-ratio: 448 / 520; border-radius: 250px 250px 22px 22px; }
+.js .page-hero__media--pair .page-hero__frame img { clip-path: inset(100% 0 0 0 round 250px 250px 22px 22px); }
+.is-loaded .page-hero__media--pair .page-hero__frame img { clip-path: inset(0 0 0 0 round 250px 250px 22px 22px); }
+.page-hero__badge-photo {
+  position: absolute; left: 0; bottom: 8%; z-index: 2; width: 42%; aspect-ratio: 1; padding: 7px; border-radius: 50%;
+  background: var(--white); box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .6);
+  transition: transform .6s var(--spring);
+}
+.page-hero__badge-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.page-hero__badge-photo:hover { transform: rotate(-6deg) scale(1.05); }
+.page-hero__media--pair::before, .page-hero__media--pair::after { display: none; }
+.page-hero__media--pair .page-hero__frame::before { border-radius: 260px 260px 30px 30px; }
+.page-hero__media--pair .page-hero__frame img { border-radius: 250px 250px 22px 22px; }
+.page-hero__media--pair .page-hero__flake { left: auto; right: 4%; bottom: auto; top: 6%; }
+
+/* compact (Gallery, Testimonial, Contact): title on the left, a loose
+   stack of three photos on the right that drops in and fans out on hover */
+.page-hero--compact { padding-bottom: clamp(6.5rem, 12vh, 8rem); }
+.page-hero--compact .page-hero__title { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+.page-hero__stack { position: relative; justify-self: end; width: min(100%, 450px); height: clamp(230px, 23vw, 290px); margin-top: 1.5rem; }
+.page-hero__card {
+  position: absolute; width: 54%; padding: 8px 8px 28px; border-radius: 10px; background: var(--white);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .7); transition: transform .9s var(--spring);
+}
+.page-hero__card img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; border-radius: 5px; }
+.page-hero__card:nth-child(1) { left: 0; top: 14%; --r: -9deg; }
+.page-hero__card:nth-child(2) { right: 12px; top: 2%; --r: 7deg; z-index: 1; }
+.page-hero__card:nth-child(3) { left: 24%; bottom: 0; --r: -2deg; z-index: 2; }
+.page-hero__card { transform: rotate(var(--r)); }
+.is-loaded .page-hero__card { animation: card-float 6s 1.4s ease-in-out infinite; animation-delay: calc(1.4s + var(--d, 0) * -2s); }
+.page-hero__card:nth-child(2) { --d: 1; } .page-hero__card:nth-child(3) { --d: 2; }
+.js .page-hero__card { opacity: 0; transform: translateY(-120px) rotate(calc(var(--r) * -3)); transition: transform 1.1s var(--spring), opacity .5s; }
+.js .page-hero__card:nth-child(2) { transition-delay: .15s; } .js .page-hero__card:nth-child(3) { transition-delay: .3s; }
+.is-loaded .page-hero__card { opacity: 1; transform: rotate(var(--r)); }
+.is-loaded .page-hero__stack:hover .page-hero__card:nth-child(1) { transform: translate(-30px, 10px) rotate(-14deg); transition-delay: 0s; }
+.is-loaded .page-hero__stack:hover .page-hero__card:nth-child(2) { transform: translate(24px, -16px) rotate(12deg); transition-delay: 0s; }
+.is-loaded .page-hero__stack:hover .page-hero__card:nth-child(3) { transform: translateY(18px) rotate(2deg) scale(1.04); transition-delay: 0s; }
+@keyframes card-float { 50% { translate: 0 -8px; } }
+
+/* ---- Contact: Tim in a tall arch, a round selfie tucked in front, an
+   outline arch and a hatched block drifting behind ---- */
+.arch { position: relative; justify-self: end; width: min(100%, 400px); height: clamp(300px, 27vw, 350px); margin-right: 1.5rem; }
+.arch__main, .arch__mini { position: absolute; margin: 0; overflow: hidden; }
+.arch__main { right: 0; top: 0; width: 60%; height: 100%; border-radius: 999px 999px 28px 28px; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .8); }
+.arch__mini { left: 4%; bottom: 6%; z-index: 1; width: 42%; aspect-ratio: 1; border-radius: 50%; border: 6px solid var(--white); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .75); }
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+.arch__main img { object-position: 50% 25%; animation: arch-drift 14s ease-in-out infinite alternate; }
+.arch__mini img { object-position: 78% 40%; transform: scale(1.25); transform-origin: 78% 40%; }
+@keyframes arch-drift { from { transform: scale(1.04); } to { transform: scale(1.14) translateY(-3%); } }
+.arch__line { position: absolute; right: -18px; top: 18px; width: 60%; height: 100%; border-radius: 999px 999px 28px 28px; border: 1.5px solid rgba(143, 208, 255, .45); animation: arch-sway 9s ease-in-out infinite; }
+@keyframes arch-sway { 50% { translate: 8px -8px; } }
+.arch__hatch { position: absolute; left: 0; top: 8%; width: 46%; height: 44%; border-radius: 22px; background: repeating-linear-gradient(135deg, rgba(143, 208, 255, .25) 0 2px, transparent 2px 11px); animation: arch-sway 11s -4s ease-in-out infinite; }
+.js .arch__main { clip-path: inset(100% 0 0 0 round 999px 999px 28px 28px); transition: clip-path 1.3s var(--ease) .1s; }
+.js .arch__mini { transform: scale(.4) rotate(-20deg); opacity: 0; transition: transform 1s .6s var(--spring), opacity .4s .6s; }
+.js .arch__line, .js .arch__hatch { opacity: 0; transition: opacity 1s .9s; }
+.is-loaded .arch__main { clip-path: inset(0 0 0 0 round 999px 999px 28px 28px); }
+.is-loaded .arch__mini { transform: none; opacity: 1; }
+.is-loaded .arch__line, .is-loaded .arch__hatch { opacity: 1; }
+.arch:hover .arch__mini { transform: translate(-8px, -8px) rotate(-4deg); transition-delay: 0s; }
+
+/* ---- Testimonial: two photo panes turned in 3D, swaying slowly, with a
+   light sweep across the big one ---- */
+.panes { position: relative; justify-self: end; width: min(100%, 460px); height: clamp(280px, 25vw, 330px); perspective: 1100px; }
+.panes__back, .panes__front { position: absolute; margin: 0; overflow: hidden; }
+.panes img { width: 100%; height: 100%; object-fit: cover; }
+.panes__back { right: 0; top: 0; width: 78%; aspect-ratio: 4 / 3; border-radius: 24px; border: 1px solid rgba(143, 208, 255, .35); box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .85); transform: rotateY(-16deg) rotateX(5deg); animation: pane-back 10s ease-in-out infinite; }
+.panes__back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); transform: translateX(-120%); animation: pane-sheen 6s 2s ease-in-out infinite; }
+.panes__front { left: 0; bottom: 0; z-index: 1; width: 40%; aspect-ratio: 3 / 4; border-radius: 20px; border: 6px solid var(--white); box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .8); transform: rotateY(14deg) rotateZ(-3deg); animation: pane-front 10s ease-in-out infinite; }
+.panes__front img { object-position: 70% 40%; }
+.panes__glow { position: absolute; left: 20%; top: 20%; width: 60%; height: 60%; border-radius: 50%; background: radial-gradient(circle, rgba(53, 87, 255, .55), transparent 70%); filter: blur(20px); }
+@keyframes pane-back { 50% { transform: rotateY(-8deg) rotateX(2deg) translateY(-8px); } }
+@keyframes pane-front { 50% { transform: rotateY(20deg) rotateZ(-1deg) translateY(6px); } }
+@keyframes pane-sheen { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.js .panes__back, .js .panes__front { opacity: 0; translate: 0 40px; transition: opacity .7s, translate 1.1s var(--spring); }
+.js .panes__front { transition-delay: .25s; }
+.is-loaded .panes__back, .is-loaded .panes__front { opacity: 1; translate: 0 0; }
+
+@media (max-width: 960px) {
+  .page-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .page-hero__media { justify-self: center; width: min(92%, 470px); margin-top: 1rem; }
+  .arch, .panes { justify-self: center; margin: 1rem 0 0; }
+  .arch { width: min(86%, 360px); height: 300px; }
+  .panes { width: min(88%, 420px); height: 270px; }
+  .page-hero__stack { justify-self: center; width: min(92%, 420px); margin-top: 1.5rem; }
+  .page-hero__shade { background: linear-gradient(180deg, rgba(11, 24, 64, .82) 0%, rgba(11, 24, 64, .9) 55%, rgba(11, 24, 64, .97) 100%); }
+}
+@media (max-width: 560px) {
+  .page-hero__flake { width: 56px; height: 56px; }
+  .page-hero__media { padding: 12px 18px 18px 12px; }
+  .page-hero__media::before, .page-hero__media::after { width: 52px; height: 52px; }
+  .page-hero__flake .icon { width: 26px; height: 26px; }
+}

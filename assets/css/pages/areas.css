@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Areas We Serve — suburb index, phone strip and FAQ accordion
+   ========================================================================== */
+/* ---- suburb index: an editorial list of the five suburbs, one open at a
+   time, with a tall photo beside it that follows the open suburb ---- */
+.burbs { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.burbs__list { counter-reset: burb; border-top: 1px solid var(--line); }
+.burb { position: relative; border-bottom: 1px solid var(--line); }
+.burb::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: linear-gradient(90deg, var(--red), var(--blue)); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
+.burb.is-open::before { transform: none; }
+.burb__h { margin: 0; font-size: inherit; }
+.burb__btn { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); width: 100%; padding: 1.35rem .2rem; text-align: left; color: var(--navy); cursor: pointer; }
+.burb__no { flex: none; width: 2.2rem; font-family: var(--font-hand); font-size: 1.35rem; font-weight: 700; color: var(--red); transition: transform .5s var(--spring); }
+.burb__name { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.35rem, 2.4vw, 2rem); letter-spacing: -.02em; line-height: 1.1; transition: color .4s, transform .5s var(--ease); }
+.burb__icon { display: grid; place-items: center; flex: none; margin-left: auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); color: var(--navy); transition: background .4s, color .4s, border-color .4s, transform .6s var(--spring); }
+.burb__icon .icon { width: 1rem; height: 1rem; }
+.burb__btn:hover .burb__name { transform: translateX(8px); color: var(--blue); }
+.burb__btn:hover .burb__no { transform: rotate(-12deg); }
+.burb__btn:hover .burb__icon { border-color: var(--blue); color: var(--blue); }
+.burb__btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 10px; }
+.burb.is-open .burb__name { color: var(--blue); }
+.burb.is-open .burb__icon { background: var(--navy); border-color: var(--navy); color: var(--white); transform: rotate(135deg); }
+.burb__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.burb__body > div { overflow: hidden; }
+.burb__body p { max-width: 56ch; padding: 0 3.5rem 1.6rem calc(2.2rem + clamp(1rem, 2.5vw, 2rem) + .2rem); color: var(--muted); opacity: 0; transform: translateY(-8px); transition: opacity .4s, transform .6s var(--ease); }
+.burb.is-open .burb__body { grid-template-rows: 1fr; }
+.burb.is-open .burb__body p { opacity: 1; transform: none; transition-delay: .15s; }
+
+.burbs__media { position: sticky; top: 130px; aspect-ratio: 4 / 4.6; border-radius: var(--r-lg); overflow: hidden; background: var(--navy); box-shadow: 0 40px 70px -40px rgba(11, 24, 64, .6); }
+.burbs__shot { position: absolute; inset: 0; margin: 0; clip-path: inset(100% 0 0 0); transition: clip-path .9s var(--ease); }
+.burbs__shot img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 1.4s var(--ease); }
+.burbs__shot.is-on { z-index: 1; clip-path: inset(0 0 0 0); }
+.burbs__shot.is-on img { transform: none; }
+.burbs__media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 55%, rgba(11, 24, 64, .7)); pointer-events: none; }
+.burbs__count { position: absolute; z-index: 3; right: 18px; top: 18px; padding: .35rem .8rem; border-radius: var(--r-pill); background: rgba(11, 24, 64, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: rgba(255, 255, 255, .7); font-size: .85rem; font-weight: 600; }
+.burbs__count b { color: var(--white); }
+.burbs__tag { position: absolute; z-index: 3; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem .7rem .8rem; border-radius: 14px; background: var(--white); font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; color: var(--navy); box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .6); }
+.burbs__tag .icon { width: 1.2rem; height: 1.2rem; color: var(--red); }
+.burbs__tag span.is-swap { animation: tag-in .55s var(--ease); }
+@keyframes tag-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 960px) {
+  .burbs { grid-template-columns: minmax(0, 1fr); }
+  .burbs__media { position: relative; top: 0; order: -1; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 560px) {
+  .burb__body p { padding: 0 .2rem 1.4rem; }
+}
+
+/* ---- phone strip ---- */
+.callband { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.5rem, 4vw, 3rem); border-radius: var(--r-lg); background: var(--blue); color: var(--white); }
+.callband::before { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .06) 0 18px, transparent 18px 46px); animation: callband 16s linear infinite; }
+@keyframes callband { to { background-position: 400px 0; } }
+.callband p { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--white); max-width: 34ch; }
+
+/* ---- FAQ ---- */
+.faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.faq__intro { position: sticky; top: 120px; }
+.faq__intro .h2 { margin-bottom: 1.5rem; }
+.faq__deco { width: 120px; height: 120px; color: var(--sky); stroke-width: 1.4; animation: spin 30s linear infinite; }
+.faq__list { display: grid; gap: .7rem; }
+.faq__item { border-radius: var(--r-md); border: 1px solid var(--line); background: var(--white); transition: border-color .35s, box-shadow .35s; }
+.faq__item[open] { border-color: transparent; box-shadow: var(--shadow-md); }
+.faq__item summary { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem 1.1rem 1.4rem; cursor: pointer; list-style: none; font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: var(--r-md); }
+.faq__num { flex: none; font-size: .85rem; color: var(--blue); }
+.faq__plus { position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-left: auto; border-radius: 50%; background: var(--sky); color: var(--blue); transition: background .35s, color .35s, transform .5s var(--spring); }
+.faq__item:hover .faq__plus { transform: scale(1.08); }
+.faq__item[open] .faq__plus { background: var(--red); color: var(--white); transform: rotate(135deg); }
+.faq__a { padding: 0 1.4rem 1.3rem 3.4rem; color: var(--muted); }
+.faq__a p { margin: 0; }
+
+@media (max-width: 860px) {
+  .faq { grid-template-columns: minmax(0, 1fr); }
+  .faq__intro { position: static; }
+  .faq__deco { display: none; }
+  .faq__a { padding-left: 1.4rem; }
+}

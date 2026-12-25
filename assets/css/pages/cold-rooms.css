@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Cold Rooms — repair stages on a frost dial (chill.js)
+   The panel pins while you scroll; the dial sweeps from warm red to icy
+   blue and the glow behind it cools down with it.
+   ========================================================================== */
+.chill { --p: 0; position: relative; }
+.chill__pin {
+  position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(1.8rem, 4vw, 3rem); align-items: center;
+  padding: clamp(1.8rem, 3.5vw, 2.8rem); border-radius: var(--r-lg); background: var(--navy); color: rgba(255, 255, 255, .8);
+}
+/* warm glow fades out, cold glow fades in */
+.chill__pin::before, .chill__pin::after { content: ""; position: absolute; z-index: -1; width: 420px; height: 420px; border-radius: 50%; left: -120px; top: 50%; translate: 0 -50%; transition: opacity .4s; }
+.chill__pin::before { background: radial-gradient(circle, rgba(229, 50, 43, .45), transparent 65%); opacity: calc(1 - var(--p)); }
+.chill__pin::after { background: radial-gradient(circle, rgba(53, 87, 255, .55), transparent 65%); opacity: var(--p); }
+
+/* the dial */
+.chill__dial { --s: 240px; position: relative; width: var(--s); height: var(--s); }
+.chill__ring { width: 100%; height: 100%; rotate: 135deg; }
+.chill__dial circle { fill: none; stroke-width: 12; stroke-linecap: round; }
+.chill__track { stroke: rgba(255, 255, 255, .1); stroke-dasharray: 75px 100px; }
+.chill__arc { stroke: url(#chill-grad); stroke-dasharray: calc(var(--p) * 75px) 100px; transition: stroke-dasharray .25s linear; }
+.chill__dot {
+  --a: calc(135deg + var(--i) * 67.5deg);
+  position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  background: var(--navy); border: 3px solid rgba(255, 255, 255, .25);
+  transform: rotate(var(--a)) translate(calc(var(--s) * .42)) rotate(calc(var(--a) * -1));
+  transition: background .4s, border-color .4s, box-shadow .4s;
+}
+.chill__dot.is-on { background: var(--white); border-color: var(--frost); box-shadow: 0 0 0 5px rgba(143, 208, 255, .18); }
+.chill__count { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--font-head); color: var(--white); }
+.chill__count b { display: block; font-size: 3.4rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.chill__count span { font-size: .95rem; color: var(--frost); letter-spacing: .14em; }
+.chill__flake { position: absolute; left: 50%; bottom: 8%; width: 26px; height: 26px; margin-left: -13px; color: var(--frost); rotate: calc(var(--p) * 360deg); opacity: calc(.3 + var(--p) * .7); }
+
+/* the stages */
+.chill__stages { counter-reset: stage; display: grid; gap: 1.6rem; }
+.chill__stage h3 { color: var(--white); font-size: clamp(1.35rem, 2.2vw, 1.8rem); margin-bottom: .7rem; }
+.chill__stage p { max-width: 52ch; }
+
+/* live (wide screens): pinned panel, one stage at a time */
+.chill.is-live { height: calc(5 * 42vh + 380px); }
+.chill.is-live .chill__pin { position: sticky; top: 132px; min-height: 340px; }
+.chill.is-live .chill__stages { gap: 0; }
+.chill.is-live .chill__stage { grid-area: 1 / 1; opacity: 0; transform: translateY(34px); filter: blur(6px); transition: opacity .5s, transform .7s var(--ease), filter .5s; pointer-events: none; }
+.chill.is-live .chill__stage.is-on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+
+/* plain list (small screens / reduced motion): every stage numbered */
+.chill:not(.is-live) .chill__pin { grid-template-columns: minmax(0, 1fr); }
+.chill:not(.is-live) .chill__dial { display: none; }
+.chill:not(.is-live) .chill__stage { counter-increment: stage; position: relative; padding-left: 3.6rem; }
+.chill:not(.is-live) .chill__stage::before { content: "0" counter(stage); position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgba(143, 208, 255, .14); font-family: var(--font-head); font-weight: 800; font-size: .9rem; color: var(--frost); }

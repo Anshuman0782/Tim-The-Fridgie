@@ -2,7 +2,7 @@
    Footer — navy with a rolling wave edge
    ========================================================================== */
 .footer { position: relative; overflow-x: clip; margin-top: 60px; padding-top: 70px; background: var(--navy); color: rgba(255, 255, 255, .72); font-size: .95rem; }
-.footer__wave { position: absolute; left: 0; bottom: calc(100% - 2px); width: 200%; min-width: 2400px; height: 60px; display: block; fill: var(--navy); animation: wave 14s linear infinite; }
+.footer__wave { position: absolute; left: 0; max-width: none; bottom: calc(100% - 2px); width: 200%; min-width: 2400px; height: 60px; display: block; fill: var(--navy); animation: wave 14s linear infinite; }
 @keyframes wave { to { transform: translateX(-50%); } }
 
 .footer__cols { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 3rem; padding-bottom: 3.5rem; }
@@ -10,7 +10,8 @@
 .footer__logo:hover { transform: rotate(-3deg); }
 .footer__logo img { height: 58px; width: auto; }
 .footer__title { margin-bottom: 1.2rem; color: var(--white); font-size: 1.1rem; letter-spacing: 0; }
-.footer__about a:not(.footer__logo) { color: var(--frost); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.footer__about a:not(.footer__logo) { color: var(--frost); font-weight: 600; transition: color .3s; }
+.footer__about a:not(.footer__logo):hover { color: var(--white); }
 
 .footer__links { display: grid; gap: .55rem; }
 .footer__links a { position: relative; display: inline-flex; align-items: center; gap: .5rem; transition: color .3s, transform .35s var(--ease); }

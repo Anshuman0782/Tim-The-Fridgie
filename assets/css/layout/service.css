@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Service pages — content on the left, a sticky sidebar on the right with
+   the services menu, contact card and a mini gallery (as on the original).
+   ========================================================================== */
+.svc { padding-block: clamp(3rem, 6vw, 5rem) var(--section); }
+.svc__grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+.svc__aside { position: sticky; top: 104px; display: grid; gap: 1.2rem; }
+
+.side-card { padding: 1.5rem; border-radius: var(--r-md); background: var(--cream); }
+.side-card__title { display: flex; align-items: center; gap: .55rem; margin-bottom: 1rem; font-size: 1.1rem; letter-spacing: 0; }
+.side-card__title .icon { color: var(--red); stroke-width: 7; }
+
+/* services menu: the current page is marked by a filled pill and a spinning flake */
+.side-nav { display: grid; gap: .45rem; }
+.side-nav a {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: .85rem 1rem; border-radius: var(--r-sm); background: var(--white); font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: var(--navy);
+  transition: color .35s;
+}
+.side-nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blue); transform: translateX(-101%); transition: transform .5s var(--ease); }
+.side-nav a .icon { color: var(--red); transition: transform .4s var(--ease), color .35s; }
+.side-nav a:hover, .side-nav a[aria-current] { color: var(--white); }
+.side-nav a:hover::before, .side-nav a[aria-current]::before { transform: none; }
+.side-nav a:hover .icon { transform: translateX(4px); color: var(--white); }
+.side-nav a[aria-current] .icon { color: var(--frost); animation: spin 8s linear infinite; }
+
+/* contact card */
+.side-contact { position: relative; overflow: hidden; isolation: isolate; background: var(--blue); color: rgba(255, 255, 255, .85); }
+.side-contact .side-card__title { color: var(--white); }
+.side-contact .side-card__title .icon { color: var(--frost); }
+.side-contact .snow { z-index: -1; }
+.side-contact ul { display: grid; gap: .7rem; }
+.side-contact a { display: flex; align-items: center; gap: .8rem; padding: .7rem; border-radius: var(--r-sm); background: rgba(255, 255, 255, .1); transition: background .35s; }
+.side-contact a:hover { background: rgba(255, 255, 255, .2); }
+.side-contact a > span:first-child { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--white); color: var(--blue); transition: transform .5s var(--spring); }
+.side-contact a:hover > span:first-child { transform: rotate(-12deg) scale(1.06); }
+.side-contact small { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.side-contact strong { display: block; color: var(--white); font-family: var(--font-head); font-size: .98rem; word-break: break-all; }
+
+/* mini gallery */
+.side-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.side-gallery a { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 1; }
+.side-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease), filter .4s; }
+.side-gallery a::after { content: ""; position: absolute; inset: 0; background: rgba(30, 63, 216, .35); opacity: 0; transition: opacity .35s; }
+.side-gallery a:hover img { transform: scale(1.12); }
+.side-gallery a:hover::after { opacity: 1; }
+.side-gallery__more { display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem; font-family: var(--font-head); font-weight: 700; font-size: .9rem; color: var(--blue); transition: gap .35s var(--ease); }
+.side-gallery__more:hover { gap: .7rem; }
+
+@media (max-width: 1080px) {
+  .svc__grid { grid-template-columns: minmax(0, 1fr); }
+  .svc__aside { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}

@@ -25,3 +25,12 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--navy); line-height: 1.1
 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float { 50% { transform: translateY(-12px); } }
+
+/* inner-page section with a heading row */
+.sec { position: relative; padding-block: var(--section); }
+.sec__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.sec__head .h2 { margin: 0; }
+.sec__hint { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-hand); font-size: 1.35rem; font-weight: 700; color: var(--red); transform: rotate(-3deg); }
+.sec__hint .icon { animation: bob .9s ease-in-out infinite alternate; }
+.page-hero--compact + .sec { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.sec + .sec { padding-top: calc(var(--section) * .35); }
